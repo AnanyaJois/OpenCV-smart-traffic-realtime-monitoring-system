@@ -1,41 +1,236 @@
-## Smart Traffic Monitoring System (Starter)
+# 🚦 Smart Traffic Monitoring System
 
-Minimal scaffold for a Raspberry Pi + OpenCV based traffic monitor with a FastAPI backend and lightweight User/Admin web panels.
+A computer vision-based traffic monitoring system built with Python and OpenCV for vehicle detection and real-time traffic analysis. The system uses a FastAPI backend to process traffic data and provide monitoring information through API endpoints.
 
-### Features
-- Background capture loop reads from a camera/RTSP URL and runs Haar Cascade detections.
-- Aggregates vehicle counts by coarse type (car/bike/bus/truck) for the viewer panel.
-- Health/status endpoints plus a simple admin UI to reload the cascade and tweak thresholds.
-- Extensible: swap in better detectors (YOLO, MobileNet) without changing the API.
+Screenshot:
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/e6f06602-b760-4748-9b2e-a95d55916d2a" />
 
-### Quick start (dev, desktop)
-1) Install Python 3.10+ and pip.
-2) Create env and install deps:
+
+### Traffic Viewer Interface
+
+![Traffic Viewer](screenshots/traffic-viewer.png)
+
+> The screenshot shows the Traffic Viewer interface running locally. Real-time vehicle detection requires an active camera or video stream.
+
+---
+
+## ✨ Features
+
+* Real-time vehicle detection using OpenCV
+* Camera and video stream processing
+* Vehicle counting and traffic analysis
+* Haar Cascade-based object detection
+* FastAPI backend for serving traffic data
+* Health and status monitoring endpoints
+* Configurable detection parameters
+* Modular detection architecture for future AI/ML models
+* Support for camera, video, and network stream sources
+
+---
+
+## 🛠️ Technology Stack
+
+* **Python** – Core programming language
+* **OpenCV** – Computer vision and image processing
+* **FastAPI** – Backend API framework
+* **Uvicorn** – ASGI server
+* **NumPy** – Numerical and image-processing operations
+* **Haar Cascade** – Vehicle detection model
+
+---
+
+## 📂 Project Structure
+
+```text
+OpenCV-smart-traffic-realtime-monitoring-system/
+│
+├── models/
+│   └── haarcascade_car.xml
+│
+├── services/
+│   └── detection_engine.py
+│
+├── screenshots/
+│   └── traffic-viewer.png
+│
+├── main.py
+├── config.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+* Python 3.10+
+* pip
+* Git
+* Webcam, video file, or compatible camera stream
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/AnanyaJois/OpenCV-smart-traffic-realtime-monitoring-system.git
+cd OpenCV-smart-traffic-realtime-monitoring-system
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv .venv
+```
+
+For Windows:
+
+```bash
 .venv\Scripts\activate
+```
+
+For macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
-3) Place a Haar cascade model (e.g., `haarcascade_car.xml`) in `models/`. Update `MODEL_PATH` in `.env` or keep the default path.
-4) Run the server:
+
+### 4. Configure the Detection Model
+
+Place the required Haar Cascade model inside the `models` folder.
+
+```text
+models/haarcascade_car.xml
 ```
-uvicorn server.main:app --reload
+
+Update the model path in the project configuration if required.
+
+### 5. Run the Application
+
+```bash
+uvicorn main:app --reload
 ```
-5) Open `web/user.html` for viewer, `web/admin.html` for admin. By default they call `http://localhost:8000`.
 
-### Raspberry Pi notes
-- Replace `CAMERA_SOURCE` with your camera index or RTSP/HTTP stream.
-- Ensure `opencv-python` or `opencv-python-headless` is installed; on Pi you may prefer `opencv-python-headless`.
-- Use a systemd service or pm2 to keep the FastAPI process alive; add a watchdog to restart if health checks fail.
+The application will normally run at:
 
-### API (partial)
-- `GET /api/health` – uptime, last frame, worker status.
-- `GET /api/detections` – latest counts and objects.
-- `POST /api/reload_model` – `{ "model_path": "models/haarcascade_car.xml" }`.
-- `POST /api/config` – `{ "min_size": 35 }` to adjust detection thresholds.
+```text
+http://127.0.0.1:8000
+```
 
-### Next steps
-- Replace Haar cascade with a modern detector; keep the `DetectionEngine` interface.
-- Add persistence (Timescale/Influx) for historical trends.
-- Harden stream ingestion (WebRTC/RTSP proxy) and add authentication.
+FastAPI documentation is available at:
 
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## 🧠 How It Works
+
+```text
+Camera / Video Stream
+        ↓
+Frame Capture
+        ↓
+OpenCV Processing
+        ↓
+Vehicle Detection
+        ↓
+Vehicle Counting
+        ↓
+Traffic Analysis
+        ↓
+FastAPI Backend
+        ↓
+Traffic Monitoring
+```
+
+The system captures frames from a camera or video source and processes them using OpenCV. The detection engine identifies vehicles using the configured Haar Cascade model and provides traffic information through the FastAPI backend.
+
+---
+
+## 🔌 API Endpoints
+
+### Health Check
+
+```http
+GET /api/health
+```
+
+Returns the current system health and monitoring status.
+
+### Detection Data
+
+```http
+GET /api/detections
+```
+
+Returns the latest vehicle detection and traffic information.
+
+### Reload Detection Model
+
+```http
+POST /api/reload_model
+```
+
+Reloads the configured vehicle detection model.
+
+### Update Configuration
+
+```http
+POST /api/config
+```
+
+Updates configurable detection parameters such as minimum detection size.
+
+---
+
+## 🎯 Use Cases
+
+* Smart traffic monitoring
+* Vehicle counting
+* Traffic flow analysis
+* Computer vision applications
+* CCTV-based traffic analysis
+* Smart-city traffic management
+
+---
+
+## 🔮 Future Enhancements
+
+* Replace Haar Cascade with YOLO-based vehicle detection
+* Classify vehicles into cars, bikes, buses, and trucks
+* Add real-time traffic graphs
+* Store historical traffic data in a database
+* Add congestion detection
+* Support RTSP/WebRTC streams
+* Add authentication and admin access
+* Deploy on Raspberry Pi or cloud infrastructure
+
+---
+
+## 📚 Learning Outcomes
+
+This project provided practical experience with:
+
+* Python
+* OpenCV
+* Computer vision
+* Real-time video processing
+* Object detection
+* FastAPI
+* REST APIs
+* Modular software architecture
+
+---
+
+## 👩‍💻 Author
+**Ananya Jois**
+Computer Science & Engineering Student - GitHub: https://github.com/AnanyaJois
