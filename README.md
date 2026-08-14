@@ -12,7 +12,6 @@ Screenshot:
 
 > The screenshot shows the Traffic Viewer interface running locally. Real-time vehicle detection requires an active camera or video stream.
 
----
 
 ## ✨ Features
 
